@@ -1,0 +1,2390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Class 10th Portal — School App</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #e2e8f0;
+      -webkit-tap-highlight-color: transparent;
+    }
+    ::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Animated GIF-style Sticker Keyframes */
+    @keyframes stickerBounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-6px) scale(1.06); }
+    }
+    @keyframes stickerWiggle {
+      0%, 100% { transform: rotate(-4deg) scale(1); }
+      50% { transform: rotate(4deg) scale(1.05); }
+    }
+    @keyframes stickerPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+    .anim-bounce { animation: stickerBounce 1.4s ease-in-out infinite; }
+    .anim-wiggle { animation: stickerWiggle 1.2s ease-in-out infinite; }
+    .anim-pulse-pop { animation: stickerPulse 1.5s ease-in-out infinite; }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center sm:py-4">
+
+  <!-- Mobile App Shell Container -->
+  <div id="app-shell" class="w-full max-w-md h-[100dvh] sm:h-[850px] sm:max-h-[92vh] bg-slate-50 sm:rounded-[2rem] sm:shadow-2xl sm:border sm:border-slate-200 flex flex-col overflow-hidden relative">
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed sm:absolute top-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl text-sm font-medium text-white shadow-lg transition-all duration-300 opacity-0 pointer-events-none whitespace-nowrap max-w-[90%] truncate"></div>
+
+    <!-- ==================== LOGIN SCREEN ==================== -->
+    <div id="login-screen" class="flex-1 flex flex-col justify-center px-6 py-8 bg-gradient-to-br from-indigo-600 via-blue-600 to-sky-500 text-white overflow-y-auto">
+      <div class="text-center mb-8">
+        <div class="w-20 h-20 mx-auto bg-white/20 backdrop-blur-md rounded-3xl flex items-center justify-center shadow-lg mb-4 border border-white/30 overflow-hidden">
+          <img id="login-logo-img" src="" alt="App Logo" class="hidden w-full h-full object-cover" />
+          <i id="login-logo-fallback" class="fa-solid fa-graduation-cap text-4xl text-white"></i>
+        </div>
+        <h1 class="text-2xl font-extrabold tracking-tight">Class 10th Portal</h1>
+        <p class="text-blue-100 text-sm mt-1">Student &amp; Admin School App</p>
+      </div>
+
+      <div class="bg-white text-slate-800 rounded-3xl p-6 shadow-2xl">
+        <h2 class="text-lg font-bold mb-1">Welcome Back</h2>
+        <p class="text-xs text-slate-500 mb-5">Login with your registered Mobile Number &amp; 4-digit PIN.</p>
+
+        <form id="login-form" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1.5">Mobile Number (10 digits)</label>
+            <div class="relative">
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
+                <i class="fa-solid fa-phone text-sm"></i>
+              </span>
+              <input id="login-mobile" type="tel" maxlength="10" pattern="[0-9]{10}" required placeholder="Enter 10-digit mobile"
+                class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1.5">4-Digit Password (PIN)</label>
+            <div class="relative">
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
+                <i class="fa-solid fa-lock text-sm"></i>
+              </span>
+              <input id="login-pin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required placeholder="••••"
+                class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium tracking-widest focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition" />
+            </div>
+          </div>
+
+          <button id="login-btn" type="submit"
+            class="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-semibold rounded-xl shadow-md shadow-indigo-200 transition flex items-center justify-center gap-2">
+            <span>Sign In</span>
+            <i class="fa-solid fa-arrow-right text-sm"></i>
+          </button>
+        </form>
+
+        <!-- Login Error & Talk to Admin Box -->
+        <div id="login-error-box" class="hidden mt-4 p-3.5 bg-rose-50 border border-rose-200 rounded-2xl text-center space-y-2.5">
+          <p class="text-xs font-semibold text-rose-700">
+            <i class="fa-solid fa-circle-exclamation mr-1"></i>Incorrect Mobile Number or 4-Digit PIN.
+          </p>
+          <button type="button" onclick="openTalkToAdminModal()"
+            class="w-full py-2.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-xl shadow-sm transition flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-headset"></i>
+            <span>Talk to Admin</span>
+          </button>
+        </div>
+      </div>
+
+      <p id="auth-status-text" class="text-center text-xs text-blue-100/90 mt-6">Connecting to school server...</p>
+    </div>
+
+    <!-- ==================== MAIN APP INTERFACE ==================== -->
+    <div id="main-app" class="hidden flex-1 flex flex-col h-full overflow-hidden">
+
+      <!-- Fixed Top Header -->
+      <header class="bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between shrink-0 z-20">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm overflow-hidden">
+            <img id="header-logo-img" src="" alt="App Logo" class="hidden w-full h-full object-cover" />
+            <i id="header-logo-fallback" class="fa-solid fa-graduation-cap text-base"></i>
+          </div>
+          <div>
+            <h1 class="text-base font-bold text-slate-800 leading-tight">Class 10th Portal</h1>
+            <p id="header-user-badge" class="text-[11px] text-slate-500 font-medium leading-tight">Student</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <button onclick="openFeedbackModal()" title="Send Feedback"
+            class="p-2.5 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-600 transition">
+            <i class="fa-regular fa-comment-dots text-base"></i>
+          </button>
+          <button onclick="openLogoutConfirm()" title="Logout"
+            class="p-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 transition">
+            <i class="fa-solid fa-right-from-bracket text-base"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Scrollable Content Area -->
+      <main class="flex-1 overflow-y-auto bg-slate-50 relative">
+
+        <!-- ==================== TAB 1: CHAT SECTION ==================== -->
+        <section id="tab-chat" class="h-full flex flex-col">
+          <!-- Top Birthday & Leaderboard Banners -->
+          <div class="p-3 pb-2 bg-white border-b border-slate-100 shrink-0">
+            <!-- Birthday Banner (Shown automatically on birthdays / birthday month) -->
+            <div id="birthday-banner" class="hidden mb-2.5 bg-gradient-to-r from-pink-500 via-rose-500 to-fuchsia-500 text-white rounded-2xl p-3 shadow-md shadow-pink-200/70"></div>
+
+            <button onclick="openLeaderboardModal()"
+              class="w-full bg-gradient-to-r from-amber-500 via-orange-500 to-amber-500 text-white rounded-2xl p-3 shadow-md shadow-amber-200/60 flex items-center justify-between active:scale-[0.99] transition">
+              <div class="flex items-center gap-3 text-left">
+                <div class="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-trophy text-xl text-yellow-200"></i>
+                </div>
+                <div>
+                  <div class="text-sm font-bold leading-tight">Class 10 Leaderboard</div>
+                  <div class="text-[11px] text-amber-100 font-medium">Daily &amp; Weekly Prizes • Tap to view</div>
+                </div>
+              </div>
+              <i class="fa-solid fa-chevron-right text-amber-100 text-sm pr-1"></i>
+            </button>
+
+            <!-- Chat Sub-tabs -->
+            <div class="grid grid-cols-3 gap-1.5 mt-3 bg-slate-100 p-1 rounded-xl">
+              <button id="subtab-btn-class10" onclick="switchChatSubtab('class10')"
+                class="py-2 text-xs font-semibold rounded-lg bg-white text-indigo-600 shadow-sm transition">
+                Class 10 Group
+              </button>
+              <button id="subtab-btn-personal" onclick="switchChatSubtab('personal')"
+                class="py-2 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-800 transition">
+                Personal &amp; Groups
+              </button>
+              <button id="subtab-btn-admin" onclick="switchChatSubtab('admin')"
+                class="py-2 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-800 transition">
+                Admin Chat
+              </button>
+            </div>
+          </div>
+
+          <!-- Subtab 1: Class 10 Group Chat -->
+          <div id="chat-subtab-class10" class="flex-1 flex flex-col overflow-hidden">
+            <div id="class10-messages" class="flex-1 overflow-y-auto p-3 space-y-2.5">
+              <div class="text-center text-xs text-slate-400 py-8">Loading Class 10 Group messages...</div>
+            </div>
+            <form id="class10-chat-form" class="p-2 bg-white border-t border-slate-200 flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="openStickerPicker('class10')" title="Emojis &amp; GIF Stickers"
+                class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-amber-50 text-slate-600 hover:text-amber-500 flex items-center justify-center shrink-0 transition">
+                <i class="fa-regular fa-face-smile text-base"></i>
+              </button>
+              <button type="button" onclick="triggerChatPhoto('class10')" title="Send Photo"
+                class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-600 flex items-center justify-center shrink-0 transition">
+                <i class="fa-regular fa-image text-base"></i>
+              </button>
+              <button type="button" onclick="openChatVideoModal('class10')" title="Send Video"
+                class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 flex items-center justify-center shrink-0 transition">
+                <i class="fa-solid fa-video text-sm"></i>
+              </button>
+              <input id="class10-chat-input" type="text" required placeholder="Message Class 10th..."
+                class="flex-1 min-w-0 bg-slate-100 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition" />
+              <button type="submit" class="w-9 h-9 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center shrink-0 shadow-sm transition">
+                <i class="fa-solid fa-paper-plane text-xs"></i>
+              </button>
+            </form>
+          </div>
+
+          <!-- Subtab 2: Personal & Custom Groups -->
+          <div id="chat-subtab-personal" class="hidden flex-1 overflow-y-auto p-3 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Custom Groups</h3>
+              <button onclick="openCreateGroupModal()"
+                class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-lg shadow-sm flex items-center gap-1.5 transition">
+                <i class="fa-solid fa-plus"></i> Create Group
+              </button>
+            </div>
+            <div id="custom-groups-list" class="space-y-2">
+              <p class="text-xs text-slate-400">No custom groups yet.</p>
+            </div>
+
+            <div class="pt-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Classmates (1-on-1 Chat)</h3>
+              <div id="classmates-list" class="space-y-2">
+                <p class="text-xs text-slate-400">Loading classmates...</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subtab 3: Admin Chat (Notices + Direct Chat) -->
+          <div id="chat-subtab-admin" class="hidden flex-1 overflow-y-auto p-3 space-y-4">
+            <!-- Admin Notices Card -->
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+              <div class="bg-indigo-50 px-3.5 py-2.5 border-b border-indigo-100 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <i class="fa-solid fa-bullhorn text-indigo-600 text-sm"></i>
+                  <span class="text-xs font-bold text-indigo-900">Admin Notices &amp; Announcements</span>
+                </div>
+                <span class="text-[10px] font-semibold bg-indigo-200/70 text-indigo-800 px-2 py-0.5 rounded-full">Official</span>
+              </div>
+              <div id="admin-notices-list" class="p-3 space-y-2 max-h-56 overflow-y-auto">
+                <p class="text-xs text-slate-400 text-center py-4">No notices yet.</p>
+              </div>
+              <!-- Only visible to Admin -->
+              <form id="admin-notice-form" class="hidden p-2.5 bg-slate-50 border-t border-slate-200 flex items-center gap-2">
+                <input id="admin-notice-input" type="text" required placeholder="Post an official notice..."
+                  class="flex-1 bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <button type="submit" class="px-3 py-2 bg-indigo-600 text-white text-xs font-semibold rounded-xl hover:bg-indigo-700 transition">
+                  Post
+                </button>
+              </form>
+            </div>
+
+            <!-- Direct Chat with Admin -->
+            <div>
+              <h3 id="admin-direct-heading" class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Direct Chat with Admin</h3>
+              <div id="admin-direct-container" class="space-y-2"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 2: LIBRARY SECTION ==================== -->
+        <section id="tab-library" class="hidden p-4 space-y-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-800">Study Library</h2>
+            <p class="text-xs text-slate-500">PYQs, Specimen Papers, Test Series &amp; Custom Slides</p>
+          </div>
+
+          <!-- Dynamic Horizontal Slides / Filter Pills -->
+          <div id="library-slides-bar" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+          <!-- Library Cards -->
+          <div id="library-list" class="space-y-3 pb-4">
+            <div class="text-center text-xs text-slate-400 py-10">Loading study materials...</div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 3: ADMIN PANEL (ADMIN ONLY) ==================== -->
+        <section id="tab-admin" class="hidden p-4 space-y-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-800">Admin Panel</h2>
+            <p class="text-xs text-slate-500">Manage students, leaderboard, library &amp; feedbacks</p>
+          </div>
+
+          <!-- Admin Sub-tabs -->
+          <div class="grid grid-cols-4 gap-1 bg-slate-200/70 p-1 rounded-xl">
+            <button onclick="switchAdminSubtab('students')" id="admin-sub-btn-students"
+              class="py-2 text-[11px] font-bold rounded-lg bg-white text-indigo-600 shadow-sm transition">Students</button>
+            <button onclick="switchAdminSubtab('leaderboard')" id="admin-sub-btn-leaderboard"
+              class="py-2 text-[11px] font-bold rounded-lg text-slate-600 transition">Ranks</button>
+            <button onclick="switchAdminSubtab('library')" id="admin-sub-btn-library"
+              class="py-2 text-[11px] font-bold rounded-lg text-slate-600 transition">Library</button>
+            <button onclick="switchAdminSubtab('feedbacks')" id="admin-sub-btn-feedbacks"
+              class="py-2 text-[11px] font-bold rounded-lg text-slate-600 transition">Inbox</button>
+          </div>
+
+          <!-- Admin 1: Students Management -->
+          <div id="admin-sub-students" class="space-y-4">
+            <!-- App Logo Uploader -->
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-12 h-12 rounded-2xl bg-indigo-50 border border-indigo-100 flex items-center justify-center overflow-hidden shrink-0">
+                  <img id="admin-logo-preview" src="" alt="Logo Preview" class="hidden w-full h-full object-cover" />
+                  <i id="admin-logo-fallback" class="fa-solid fa-image text-indigo-500 text-lg"></i>
+                </div>
+                <div class="min-w-0">
+                  <h3 class="text-sm font-bold text-slate-800">App Logo</h3>
+                  <p class="text-[11px] text-slate-500 truncate">Upload photo for login &amp; header logo</p>
+                </div>
+              </div>
+              <label for="app-logo-upload-input"
+                class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-xl shadow-sm cursor-pointer shrink-0 transition">
+                Upload Logo
+              </label>
+              <input id="app-logo-upload-input" type="file" accept="image/*" class="hidden" />
+            </div>
+
+            <form id="add-student-form" class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+              <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+                <i class="fa-solid fa-user-plus text-indigo-600"></i> Add New Student
+              </h3>
+              <input id="stu-name" type="text" required placeholder="Full Name"
+                class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <div class="grid grid-cols-2 gap-2.5">
+                <input id="stu-mobile" type="tel" maxlength="10" pattern="[0-9]{10}" required placeholder="10-digit Mobile"
+                  class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <input id="stu-pin" type="text" maxlength="4" pattern="[0-9]{4}" required placeholder="4-digit PIN"
+                  class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Date of Birth</label>
+                <input id="stu-dob" type="date" required
+                  class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+              <button type="submit" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-xl shadow-sm transition">
+                Save Student Account
+              </button>
+            </form>
+
+            <div class="space-y-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Registered Students</h3>
+              <div id="admin-students-list" class="space-y-2"></div>
+            </div>
+          </div>
+
+          <!-- Admin 2: Leaderboard Management -->
+          <div id="admin-sub-leaderboard" class="hidden space-y-4">
+            <form id="add-leaderboard-form" class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+              <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+                <i class="fa-solid fa-trophy text-amber-500"></i> Add Leaderboard Entry
+              </h3>
+              <div class="grid grid-cols-3 gap-2">
+                <input id="lb-rank" type="number" min="1" required placeholder="Rank #"
+                  class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <input id="lb-name" type="text" required placeholder="Student Name"
+                  class="col-span-2 w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <input id="lb-prize" type="text" required placeholder="Prize / Achievement"
+                  class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <select id="lb-period" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                  <option value="Daily">Daily</option>
+                  <option value="Weekly">Weekly</option>
+                </select>
+              </div>
+              <button type="submit" class="w-full py-2.5 bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold rounded-xl shadow-sm transition">
+                Publish to Leaderboard
+              </button>
+            </form>
+
+            <div class="space-y-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Current Rankings</h3>
+              <div id="admin-leaderboard-list" class="space-y-2"></div>
+            </div>
+          </div>
+
+          <!-- Admin 3: Library & Dynamic Slides Manager -->
+          <div id="admin-sub-library" class="hidden space-y-4">
+            <!-- Add New Slide Form -->
+            <form id="add-slide-form" class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+              <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+                <i class="fa-solid fa-layer-group text-indigo-600"></i> Add New Library Slide
+              </h3>
+              <div class="flex gap-2">
+                <input id="new-slide-name" type="text" required placeholder="e.g. Revision Notes, Formula Sheets"
+                  class="flex-1 px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <button type="submit" class="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-xl shadow-sm transition shrink-0">
+                  Add Slide
+                </button>
+              </div>
+              <div id="admin-slides-list" class="flex flex-wrap gap-1.5 pt-1"></div>
+            </form>
+
+            <!-- Upload Study Material Form -->
+            <form id="add-library-form" class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+              <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+                <i class="fa-solid fa-book-open text-indigo-600"></i> Upload Study Material
+              </h3>
+              <input id="lib-title" type="text" required placeholder="Title (e.g. Maths 2025 Paper / Ch.1 Lecture)"
+                class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <div class="grid grid-cols-2 gap-2">
+                <input id="lib-subject" type="text" required placeholder="Subject (e.g. Science)"
+                  class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <select id="lib-category" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Material Type</label>
+                <select id="lib-type" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                  <option value="pdf">PDF / Document (In-App Reader)</option>
+                  <option value="video">Video Lecture (In-App Player)</option>
+                </select>
+              </div>
+              <input id="lib-url" type="url" required placeholder="PDF / Google Drive / YouTube / MP4 Link (https://...)"
+                class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <button type="submit" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-xl shadow-sm transition">
+                Add to Library
+              </button>
+            </form>
+
+            <div class="space-y-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Uploaded Materials</h3>
+              <div id="admin-library-list" class="space-y-2"></div>
+            </div>
+          </div>
+
+          <!-- Admin 4: Support & Feedback Inbox -->
+          <div id="admin-sub-feedbacks" class="hidden space-y-4">
+            <div class="space-y-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-rose-600 flex items-center gap-1.5">
+                <i class="fa-solid fa-headset"></i> Talk to Admin (Login Help)
+              </h3>
+              <div id="admin-support-list" class="space-y-2.5"></div>
+            </div>
+            <div class="space-y-2 pt-2 border-t border-slate-200">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Student Feedbacks</h3>
+              <div id="admin-feedbacks-list" class="space-y-2.5"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 4: PROFILE SECTION ==================== -->
+        <section id="tab-profile" class="hidden p-4 space-y-5">
+          <!-- Avatar Card -->
+          <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm text-center">
+            <div class="relative w-24 h-24 mx-auto mb-3">
+              <img id="profile-avatar" src="https://placehold.co/160x160/4f46e5/ffffff?text=10th" alt="Profile Photo"
+                onerror="this.src='https://placehold.co/160x160/4f46e5/ffffff?text=User'"
+                class="w-24 h-24 rounded-full object-cover border-4 border-indigo-100 shadow-md" />
+              <label for="photo-upload-input"
+                class="absolute bottom-0 right-0 w-8 h-8 bg-indigo-600 hover:bg-indigo-700 text-white rounded-full flex items-center justify-center shadow-md cursor-pointer transition">
+                <i class="fa-solid fa-camera text-xs"></i>
+              </label>
+              <input id="photo-upload-input" type="file" accept="image/*" class="hidden" />
+            </div>
+            <h2 id="profile-display-name" class="text-lg font-bold text-slate-800">Student Name</h2>
+            <p id="profile-display-role" class="text-xs font-semibold text-indigo-600 bg-indigo-50 inline-block px-3 py-1 rounded-full mt-1">Class 10th</p>
+            <p class="text-[11px] text-slate-400 mt-2">Tap the camera icon to update your profile photo.</p>
+          </div>
+
+          <!-- Read-only Details Card -->
+          <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm space-y-3.5">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+              <h3 class="text-sm font-bold text-slate-800">School Records</h3>
+              <span class="text-[11px] font-medium text-slate-400 flex items-center gap-1">
+                <i class="fa-solid fa-lock text-[10px]"></i> Read-only
+              </span>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-1">Full Name</label>
+              <div class="relative">
+                <input id="prof-name" type="text" disabled class="w-full px-3.5 py-2.5 bg-slate-100 text-slate-700 rounded-xl text-sm font-medium cursor-not-allowed" />
+                <i class="fa-solid fa-lock text-slate-400 text-xs absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-1">Mobile Number</label>
+              <div class="relative">
+                <input id="prof-mobile" type="text" disabled class="w-full px-3.5 py-2.5 bg-slate-100 text-slate-700 rounded-xl text-sm font-medium cursor-not-allowed" />
+                <i class="fa-solid fa-lock text-slate-400 text-xs absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Date of Birth</label>
+                <div class="relative">
+                  <input id="prof-dob" type="text" disabled class="w-full px-3 py-2.5 bg-slate-100 text-slate-700 rounded-xl text-sm font-medium cursor-not-allowed" />
+                  <i class="fa-solid fa-lock text-slate-400 text-xs absolute right-3 top-1/2 -translate-y-1/2"></i>
+                </div>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Class</label>
+                <div class="relative">
+                  <input id="prof-class" type="text" value="Class 10th" disabled class="w-full px-3 py-2.5 bg-slate-100 text-slate-700 rounded-xl text-sm font-medium cursor-not-allowed" />
+                  <i class="fa-solid fa-lock text-slate-400 text-xs absolute right-3 top-1/2 -translate-y-1/2"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Send Feedback Button -->
+          <button onclick="openFeedbackModal()"
+            class="w-full py-3.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold rounded-2xl border border-indigo-200 flex items-center justify-center gap-2 transition">
+            <i class="fa-regular fa-comment-dots"></i>
+            <span>Send Feedback to School</span>
+          </button>
+        </section>
+
+      </main>
+
+      <!-- Fixed Bottom Navigation Bar -->
+      <nav id="bottom-nav" class="bg-white border-t border-slate-200 px-2 py-2 flex items-center justify-around shrink-0 z-20">
+        <button onclick="switchMainTab('chat')" data-nav="chat" class="nav-btn flex flex-col items-center gap-1 px-4 py-1.5 rounded-xl text-indigo-600 transition">
+          <i class="fa-solid fa-comments text-lg"></i>
+          <span class="text-[11px] font-semibold">Chat</span>
+        </button>
+        <button onclick="switchMainTab('library')" data-nav="library" class="nav-btn flex flex-col items-center gap-1 px-4 py-1.5 rounded-xl text-slate-400 hover:text-slate-600 transition">
+          <i class="fa-solid fa-book-open text-lg"></i>
+          <span class="text-[11px] font-semibold">Library</span>
+        </button>
+        <button id="nav-admin-btn" onclick="switchMainTab('admin')" data-nav="admin" class="hidden nav-btn flex flex-col items-center gap-1 px-4 py-1.5 rounded-xl text-slate-400 hover:text-slate-600 transition">
+          <i class="fa-solid fa-shield-halved text-lg"></i>
+          <span class="text-[11px] font-semibold">Admin</span>
+        </button>
+        <button onclick="switchMainTab('profile')" data-nav="profile" class="nav-btn flex flex-col items-center gap-1 px-4 py-1.5 rounded-xl text-slate-400 hover:text-slate-600 transition">
+          <i class="fa-solid fa-user text-lg"></i>
+          <span class="text-[11px] font-semibold">Profile</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- ==================== OVERLAY: DIRECT / GROUP CHAT ROOM ==================== -->
+    <div id="room-overlay" class="hidden absolute inset-0 bg-slate-50 z-30 flex flex-col">
+      <div class="bg-white border-b border-slate-200 px-3 py-3 flex items-center gap-3 shrink-0">
+        <button onclick="closeChatRoom()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition">
+          <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <div class="flex-1 min-w-0">
+          <h3 id="room-title" class="text-sm font-bold text-slate-800 truncate">Chat Room</h3>
+          <p id="room-subtitle" class="text-[11px] text-slate-500 truncate">Real-time chat</p>
+        </div>
+        <button id="room-call-btn" type="button" title="Call directly"
+          class="hidden w-9 h-9 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white flex items-center justify-center shadow-sm shrink-0 transition">
+          <i class="fa-solid fa-phone text-sm"></i>
+        </button>
+      </div>
+
+      <div id="room-messages" class="flex-1 overflow-y-auto p-3 space-y-2.5"></div>
+
+      <form id="room-chat-form" class="p-2 bg-white border-t border-slate-200 flex items-center gap-1.5 shrink-0">
+        <button type="button" onclick="openStickerPicker('room')" title="Emojis &amp; GIF Stickers"
+          class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-amber-50 text-slate-600 hover:text-amber-500 flex items-center justify-center shrink-0 transition">
+          <i class="fa-regular fa-face-smile text-base"></i>
+        </button>
+        <button type="button" onclick="triggerChatPhoto('room')" title="Send Photo"
+          class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-600 flex items-center justify-center shrink-0 transition">
+          <i class="fa-regular fa-image text-base"></i>
+        </button>
+        <button type="button" onclick="openChatVideoModal('room')" title="Send Video"
+          class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 flex items-center justify-center shrink-0 transition">
+          <i class="fa-solid fa-video text-sm"></i>
+        </button>
+        <input id="room-chat-input" type="text" required placeholder="Type a message..."
+          class="flex-1 min-w-0 bg-slate-100 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition" />
+        <button type="submit" class="w-9 h-9 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center shrink-0 shadow-sm transition">
+          <i class="fa-solid fa-paper-plane text-xs"></i>
+        </button>
+      </form>
+    </div>
+
+    <!-- Hidden File Input for Chat Photos -->
+    <input id="chat-photo-input" type="file" accept="image/*" class="hidden" />
+
+    <!-- ==================== OVERLAY: PROTECTED IN-APP PDF & VIDEO VIEWER ==================== -->
+    <div id="media-viewer-overlay" oncontextmenu="return false;" class="hidden absolute inset-0 bg-slate-950 z-50 flex flex-col select-none">
+      <div class="bg-slate-900 border-b border-slate-800 px-3 py-3 flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <button onclick="closeMediaViewer()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center shrink-0 transition">
+            <i class="fa-solid fa-arrow-left"></i>
+          </button>
+          <div class="min-w-0">
+            <h3 id="viewer-title" class="text-sm font-bold text-white truncate">Viewer</h3>
+            <p id="viewer-subtitle" class="text-[11px] text-amber-400 font-medium flex items-center gap-1">
+              <i class="fa-solid fa-shield-halved text-[10px]"></i> View-Only • Download Disabled
+            </p>
+          </div>
+        </div>
+        <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30 shrink-0">
+          Protected
+        </span>
+      </div>
+
+      <!-- Protected Content Stage -->
+      <div class="flex-1 relative overflow-hidden bg-slate-950 flex items-center justify-center">
+        <div id="viewer-content" class="w-full h-full flex items-center justify-center"></div>
+        <!-- Top-Right Blocker to prevent Google Drive / Viewer pop-out download button -->
+        <div id="viewer-popout-blocker" class="hidden absolute top-0 right-0 w-16 h-16 z-20 bg-transparent cursor-not-allowed" title="Download disabled"></div>
+        <!-- Subtle Student Watermark -->
+        <div id="viewer-watermark" class="pointer-events-none absolute inset-0 z-10 flex items-center justify-center opacity-15">
+          <span class="text-white text-lg font-extrabold tracking-widest -rotate-24 text-center px-4"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: EMOJI & ANIMATED GIF STICKER PICKER ==================== -->
+    <div id="sticker-picker-modal" class="hidden absolute inset-0 bg-slate-900/40 z-40 flex items-end justify-center">
+      <div class="bg-white w-full rounded-t-3xl p-4 shadow-2xl space-y-3 max-h-[60%] flex flex-col">
+        <div class="flex items-center justify-between">
+          <div class="flex gap-1.5 bg-slate-100 p-1 rounded-xl">
+            <button type="button" id="picker-tab-emoji" onclick="switchPickerTab('emoji')"
+              class="px-3.5 py-1.5 text-xs font-bold rounded-lg bg-white text-indigo-600 shadow-xs transition">
+              😀 Emojis
+            </button>
+            <button type="button" id="picker-tab-gif" onclick="switchPickerTab('gif')"
+              class="px-3.5 py-1.5 text-xs font-bold rounded-lg text-slate-600 transition">
+              ✨ GIF Stickers
+            </button>
+          </div>
+          <button type="button" onclick="closeModal('sticker-picker-modal')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <!-- Emojis Grid -->
+        <div id="picker-panel-emoji" class="grid grid-cols-7 gap-2 overflow-y-auto py-1 text-2xl text-center"></div>
+
+        <!-- Animated GIF-style Stickers Grid -->
+        <div id="picker-panel-gif" class="hidden grid grid-cols-3 gap-2.5 overflow-y-auto py-1"></div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: SEND VIDEO IN CHAT ==================== -->
+    <div id="chat-video-modal" class="hidden absolute inset-0 bg-slate-900/50 backdrop-blur-xs z-40 flex items-center justify-center p-4">
+      <div class="bg-white w-full rounded-3xl p-5 shadow-2xl space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold text-base text-slate-800 flex items-center gap-2">
+            <i class="fa-solid fa-video text-rose-600"></i> Send Video in Chat
+          </h3>
+          <button onclick="closeModal('chat-video-modal')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <form id="chat-video-form" class="space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Option 1: Upload Short Video (Max 700 KB)</label>
+            <input id="chat-video-file" type="file" accept="video/mp4,video/webm,video/*"
+              class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-rose-50 file:text-rose-600 hover:file:bg-rose-100" />
+          </div>
+          <div class="text-center text-[11px] font-bold text-slate-400">— OR —</div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Option 2: Paste Video Link (YouTube / Drive / MP4)</label>
+            <input id="chat-video-url" type="url" placeholder="https://youtu.be/... or https://..."
+              class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-rose-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Caption (Optional)</label>
+            <input id="chat-video-caption" type="text" placeholder="Add a short caption..."
+              class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-rose-500" />
+          </div>
+          <button type="submit" class="w-full py-3 bg-rose-600 hover:bg-rose-700 text-white font-semibold rounded-xl text-sm shadow-sm transition">
+            Send Video
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: LEADERBOARD ==================== -->
+    <div id="leaderboard-modal" class="hidden absolute inset-0 bg-slate-900/50 backdrop-blur-xs z-40 flex items-end sm:items-center justify-center p-3">
+      <div class="bg-white w-full max-h-[82%] rounded-3xl overflow-hidden flex flex-col shadow-2xl">
+        <div class="bg-gradient-to-r from-amber-500 to-orange-500 p-4 text-white flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <i class="fa-solid fa-trophy text-2xl text-yellow-200"></i>
+            <div>
+              <h3 class="font-bold text-base leading-tight">Class 10 Leaderboard</h3>
+              <p class="text-[11px] text-amber-100">Daily &amp; Weekly Top Achievers</p>
+            </div>
+          </div>
+          <button onclick="closeModal('leaderboard-modal')" class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div id="leaderboard-modal-list" class="p-4 overflow-y-auto space-y-2.5">
+          <p class="text-center text-xs text-slate-400 py-8">No rankings published yet.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: CREATE CUSTOM GROUP ==================== -->
+    <div id="create-group-modal" class="hidden absolute inset-0 bg-slate-900/50 backdrop-blur-xs z-40 flex items-center justify-center p-4">
+      <div class="bg-white w-full rounded-3xl p-5 shadow-2xl space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold text-base text-slate-800">Create New Group</h3>
+          <button onclick="closeModal('create-group-modal')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <form id="create-group-form" class="space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Group Name</label>
+            <input id="new-group-name" type="text" required placeholder="e.g. Science Study Group"
+              class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1.5">Select Members</label>
+            <div id="group-members-checkboxes" class="max-h-44 overflow-y-auto space-y-1.5 bg-slate-50 p-2.5 rounded-xl border border-slate-200"></div>
+          </div>
+          <button type="submit" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl text-sm shadow-sm transition">
+            Create Group
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: FEEDBACK ==================== -->
+    <div id="feedback-modal" class="hidden absolute inset-0 bg-slate-900/50 backdrop-blur-xs z-40 flex items-center justify-center p-4">
+      <div class="bg-white w-full rounded-3xl p-5 shadow-2xl space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold text-base text-slate-800">Send Feedback</h3>
+          <button onclick="closeModal('feedback-modal')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <form id="feedback-form" class="space-y-3">
+          <textarea id="feedback-text" rows="4" required placeholder="Share your suggestions, issues, or requests with the Admin..."
+            class="w-full p-3.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          <button type="submit" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl text-sm shadow-sm transition">
+            Submit Feedback
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: TALK TO ADMIN (LOGIN HELP) ==================== -->
+    <div id="talk-admin-modal" class="hidden absolute inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+      <div class="bg-white w-full rounded-3xl p-5 shadow-2xl space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold text-base text-slate-800 flex items-center gap-2">
+            <i class="fa-solid fa-headset text-rose-600"></i> Talk to Admin
+          </h3>
+          <button onclick="closeModal('talk-admin-modal')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <p class="text-xs text-slate-500">Having trouble logging in or forgot your 4-digit PIN? Send a message to your Admin.</p>
+        <form id="talk-admin-form" class="space-y-3">
+          <input id="support-name" type="text" required placeholder="Your Full Name"
+            class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-rose-500" />
+          <input id="support-mobile" type="tel" maxlength="10" pattern="[0-9]{10}" required placeholder="Your 10-digit Mobile Number"
+            class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-rose-500" />
+          <textarea id="support-message" rows="3" required placeholder="Describe your issue (e.g., Forgot PIN / Unable to login)..."
+            class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-rose-500"></textarea>
+          <button type="submit" class="w-full py-3 bg-rose-600 hover:bg-rose-700 text-white font-semibold rounded-xl text-sm shadow-sm transition">
+            Send Request to Admin
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: ABUSIVE WORD WARNING ==================== -->
+    <div id="abuse-warning-modal" class="hidden absolute inset-0 bg-rose-950/70 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+      <div class="bg-white w-full max-w-xs rounded-3xl p-6 shadow-2xl border-2 border-rose-500 text-center space-y-4">
+        <div class="w-14 h-14 rounded-2xl bg-rose-100 text-rose-600 mx-auto flex items-center justify-center">
+          <i class="fa-solid fa-triangle-exclamation text-2xl"></i>
+        </div>
+        <h3 class="font-extrabold text-base text-rose-700">Warning!</h3>
+        <p class="text-sm font-bold text-rose-600 leading-relaxed">
+          You are using abusive words. You would be dismissed from the portal.
+        </p>
+        <button onclick="closeModal('abuse-warning-modal')"
+          class="w-full py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl text-sm shadow-sm transition">
+          I Understand
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: CONFIRM DIALOG ==================== -->
+    <div id="confirm-modal" class="hidden absolute inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+      <div class="bg-white w-full max-w-xs rounded-3xl p-5 shadow-2xl space-y-4 text-center">
+        <h3 id="confirm-title" class="font-bold text-base text-slate-800">Confirm</h3>
+        <p id="confirm-desc" class="text-xs text-slate-500">Are you sure?</p>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button onclick="closeModal('confirm-modal')" class="py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl transition">
+            Cancel
+          </button>
+          <button id="confirm-ok-btn" class="py-2.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold rounded-xl transition">
+            Confirm
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: DIRECT CALL FALLBACK ==================== -->
+    <div id="call-modal" class="hidden absolute inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+      <div class="bg-white w-full max-w-xs rounded-3xl p-5 shadow-2xl space-y-4 text-center">
+        <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 mx-auto flex items-center justify-center">
+          <i class="fa-solid fa-phone-volume text-xl"></i>
+        </div>
+        <div>
+          <h3 id="call-modal-name" class="font-bold text-base text-slate-800">Call Contact</h3>
+          <p id="call-modal-number" class="text-sm font-semibold text-emerald-600 mt-0.5">+91 0000000000</p>
+        </div>
+        <div class="space-y-2">
+          <a id="call-modal-dial-link" href="tel:" target="_top"
+            class="w-full py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold rounded-xl flex items-center justify-center gap-2 transition">
+            <i class="fa-solid fa-phone"></i> Open Phone Dialer
+          </a>
+          <button type="button" id="call-modal-copy-btn"
+            class="w-full py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl flex items-center justify-center gap-2 transition">
+            <i class="fa-regular fa-copy"></i> Copy Number
+          </button>
+          <button type="button" onclick="closeModal('call-modal')"
+            class="w-full py-2 text-slate-400 hover:text-slate-600 text-xs font-semibold transition">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ==================== FIREBASE & APP LOGIC ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, doc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // --- Firebase Configuration ---
+    const appId = 'class10-school-app';
+    const firebaseConfig = {
+  apiKey: "AIzaSyCdAsuXv-yFNxQuHHE-tcCdn8kpPHRSlPo",
+  authDomain: "class10-portal.firebaseapp.com",
+  projectId: "class10-portal",
+  storageBucket: "class10-portal.firebasestorage.app",
+  messagingSenderId: "67899573944",
+  appId: "1:67899573944:web:f5fabfd3ba78317467d64d",
+  measurementId: "G-G7FX8SQK6S"
+};
+
+    let app, auth, db;
+    let firebaseUser = null;
+
+    // --- In-Memory State ---
+    let currentUser = null;
+    let localSessionId = null;
+    let appLogoUrl = '';
+    let allUsers = [];
+    let allMessages = [];
+    let allGroups = [];
+    let allLeaderboard = [];
+    let allLibrary = [];
+    let allLibrarySlides = [];
+    let allFeedbacks = [];
+    let allSupportRequests = [];
+    let activeLibraryFilter = 'All';
+    let activeRoomId = null;
+    let confirmCallback = null;
+    let activeMediaTarget = 'class10'; // 'class10' or 'room'
+
+    // Built-in Emojis & Animated GIF-Style Stickers
+    const CHAT_EMOJIS = [
+      '😀','😂','🤣','😊','😍','🥰','😎','🤩','🥳','🤔','😮','😢','😭','😡','🤯','🙏',
+      '👍','👎','👏','🙌','🔥','💯','❤️','💙','✨','🎉','🏆','📚','✏️','🧠','💡','✅',
+      '⭐','🚀','🤝','💪','😅','😇','😜','🤗','👀','🎯'
+    ];
+
+    const GIF_STICKERS = [
+      { id: 'fire', emoji: '🔥', label: 'ON FIRE!', bg: 'from-orange-500 to-rose-500', anim: 'anim-bounce' },
+      { id: 'party', emoji: '🎉', label: 'PARTY!', bg: 'from-fuchsia-500 to-indigo-500', anim: 'anim-wiggle' },
+      { id: 'study', emoji: '📚', label: 'STUDY TIME', bg: 'from-blue-500 to-cyan-500', anim: 'anim-pulse-pop' },
+      { id: 'lol', emoji: '🤣', label: 'HAHA LOL', bg: 'from-amber-400 to-orange-500', anim: 'anim-wiggle' },
+      { id: 'champ', emoji: '🏆', label: 'CHAMPION!', bg: 'from-yellow-400 to-amber-500', anim: 'anim-bounce' },
+      { id: 'hundred', emoji: '💯', label: '100% TRUE', bg: 'from-emerald-500 to-teal-500', anim: 'anim-pulse-pop' },
+      { id: 'clap', emoji: '👏', label: 'WELL DONE!', bg: 'from-indigo-500 to-purple-500', anim: 'anim-bounce' },
+      { id: 'mindblown', emoji: '🤯', label: 'WHOA!!', bg: 'from-rose-500 to-pink-500', anim: 'anim-wiggle' },
+      { id: 'thanks', emoji: '🙏', label: 'THANK YOU', bg: 'from-sky-500 to-indigo-500', anim: 'anim-pulse-pop' }
+    ];
+
+    // Profanity / Abusive Word Filter (English + Hindi/Hinglish) for Group Chats ONLY
+    const ABUSIVE_WORDS = [
+      'fuck', 'fucker', 'fucking', 'shit', 'bitch', 'bastard', 'asshole', 'dick', 'pussy',
+      'slut', 'whore', 'cunt', 'idiot', 'moron', 'dumbass', 'motherfucker', 'bullshit',
+      'mc', 'bc', 'bkl', 'bhenchod', 'behenchod', 'madarchod', 'chutiya', 'chutiye',
+      'bhosdike', 'bhosdi', 'gandu', 'gaandu', 'harami', 'haramkhor', 'kamina', 'kamine',
+      'kutta', 'kutte', 'kutiya', 'saala', 'sala', 'saale', 'randi', 'loda', 'lauda', 'lund',
+      'chut', 'bakchod', 'ullu', 'gadha', 'nalayak'
+    ];
+
+    function containsAbusiveWord(text) {
+      const normalized = String(text || '').toLowerCase();
+      return ABUSIVE_WORDS.some(word => {
+        const regex = new RegExp(`\\b${word}\\b`, 'i');
+        return regex.test(normalized);
+      });
+    }
+
+    // --- Firestore Path Helpers ---
+    function getCol(name) {
+      return collection(db, 'artifacts', appId, 'public', 'data', name);
+    }
+
+    function getDocRef(name, id) {
+      return doc(db, 'artifacts', appId, 'public', 'data', name, id);
+    }
+
+    // --- UI Helpers ---
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeJsArg(str) {
+      return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg, type = 'info') {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.className = 'fixed sm:absolute top-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl text-sm font-medium text-white shadow-lg transition-all duration-300 whitespace-nowrap max-w-[90%] truncate ' +
+        (type === 'error' ? 'bg-rose-600' : type === 'success' ? 'bg-emerald-600' : 'bg-slate-800');
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'pointer-events-none');
+      }, 2800);
+    }
+
+    function getDmRoomId(mobA, mobB) {
+      return 'dm_' + [mobA, mobB].sort().join('_');
+    }
+
+    // --- Direct Calling Function (Mobile + Fallback Fix) ---
+    window.initiateCall = (mobile, name = 'Contact') => {
+      const cleanDigits = String(mobile || '').replace(/\D/g, '');
+      if (!cleanDigits) {
+        showToast('Invalid mobile number', 'error');
+        return;
+      }
+      const formattedNumber = cleanDigits.length === 10 ? `+91${cleanDigits}` : `+${cleanDigits}`;
+      const telHref = `tel:${formattedNumber}`;
+
+      // 1. Call Modal में नंबर और लिंक सेट करें (Fallback के लिए)
+      document.getElementById('call-modal-name').textContent = name;
+      document.getElementById('call-modal-number').textContent = formattedNumber;
+      document.getElementById('call-modal-dial-link').href = telHref;
+      document.getElementById('call-modal-copy-btn').onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(formattedNumber);
+          showToast('Number copied!', 'success');
+        } catch {
+          showToast(formattedNumber, 'info');
+        }
+      };
+
+      // 2. सीधे फोन का डायलर खोलने की कोशिश करें
+      const tempLink = document.createElement('a');
+      tempLink.href = telHref;
+      tempLink.target = '_top';
+      document.body.appendChild(tempLink);
+      tempLink.click();
+      document.body.removeChild(tempLink);
+
+      // 3. साथ में Call Modal भी दिखाएं (ताकि PC/iframe/WebView में भी काम करे)
+      document.getElementById('call-modal').classList.remove('hidden');
+    };
+
+    // --- Modal Helpers ---
+    window.closeModal = (id) => document.getElementById(id).classList.add('hidden');
+    window.openFeedbackModal = () => document.getElementById('feedback-modal').classList.remove('hidden');
+    window.openLeaderboardModal = () => {
+      renderLeaderboardModal();
+      document.getElementById('leaderboard-modal').classList.remove('hidden');
+    };
+    window.openTalkToAdminModal = () => {
+      const enteredMobile = document.getElementById('login-mobile').value.trim();
+      if (enteredMobile) document.getElementById('support-mobile').value = enteredMobile;
+      document.getElementById('talk-admin-modal').classList.remove('hidden');
+    };
+
+    function openConfirm(title, desc, onConfirm) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-desc').textContent = desc;
+      confirmCallback = onConfirm;
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    document.getElementById('confirm-ok-btn').addEventListener('click', () => {
+      closeModal('confirm-modal');
+      if (confirmCallback) confirmCallback();
+    });
+
+    window.openLogoutConfirm = () => {
+      openConfirm('Logout?', 'You will be returned to the login screen.', () => {
+        performLocalLogout('Logged out successfully');
+      });
+    };
+
+    function performLocalLogout(message, toastType = 'info') {
+      currentUser = null;
+      localSessionId = null;
+      activeRoomId = null;
+      document.getElementById('room-overlay').classList.add('hidden');
+      document.getElementById('media-viewer-overlay').classList.add('hidden');
+      document.getElementById('main-app').classList.add('hidden');
+      document.getElementById('login-screen').classList.remove('hidden');
+      document.getElementById('login-form').reset();
+      document.getElementById('login-error-box').classList.add('hidden');
+      if (message) showToast(message, toastType);
+    }
+
+    function applyAppLogo(url) {
+      appLogoUrl = url || '';
+      const pairs = [
+        ['login-logo-img', 'login-logo-fallback'],
+        ['header-logo-img', 'header-logo-fallback'],
+        ['admin-logo-preview', 'admin-logo-fallback']
+      ];
+      pairs.forEach(([imgId, fbId]) => {
+        const img = document.getElementById(imgId);
+        const fb = document.getElementById(fbId);
+        if (!img || !fb) return;
+        if (appLogoUrl) {
+          img.src = appLogoUrl;
+          img.classList.remove('hidden');
+          fb.classList.add('hidden');
+        } else {
+          img.classList.add('hidden');
+          fb.classList.remove('hidden');
+        }
+      });
+    }
+
+    // --- Tab Switching ---
+    window.switchMainTab = (tab) => {
+      ['chat', 'library', 'admin', 'profile'].forEach(t => {
+        const el = document.getElementById(`tab-${t}`);
+        if (el) el.classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.nav === tab;
+        btn.classList.toggle('text-indigo-600', active);
+        btn.classList.toggle('text-slate-400', !active);
+      });
+    };
+
+    window.switchChatSubtab = (sub) => {
+      ['class10', 'personal', 'admin'].forEach(s => {
+        document.getElementById(`chat-subtab-${s}`).classList.toggle('hidden', s !== sub);
+        const btn = document.getElementById(`subtab-btn-${s}`);
+        if (s === sub) {
+          btn.className = 'py-2 text-xs font-semibold rounded-lg bg-white text-indigo-600 shadow-sm transition';
+        } else {
+          btn.className = 'py-2 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-800 transition';
+        }
+      });
+    };
+
+    window.switchAdminSubtab = (sub) => {
+      ['students', 'leaderboard', 'library', 'feedbacks'].forEach(s => {
+        document.getElementById(`admin-sub-${s}`).classList.toggle('hidden', s !== sub);
+        const btn = document.getElementById(`admin-sub-btn-${s}`);
+        if (s === sub) {
+          btn.className = 'py-2 text-[11px] font-bold rounded-lg bg-white text-indigo-600 shadow-sm transition';
+        } else {
+          btn.className = 'py-2 text-[11px] font-bold rounded-lg text-slate-600 transition';
+        }
+      });
+    };
+
+    // --- Initialize Firebase & Auth First ---
+    async function initFirebase() {
+      const statusEl = document.getElementById('auth-status-text');
+      try {
+        app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          firebaseUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          firebaseUser = cred.user;
+        }
+
+        statusEl.textContent = 'Connected to School Cloud';
+        startRealtimeListeners();
+      } catch (err) {
+        console.error('Firebase init error:', err);
+        statusEl.textContent = 'Connection error. Please check Firebase config.';
+        showToast('Failed to connect to database', 'error');
+      }
+    }
+
+   // --- Seed Default Admin Silently if Empty ---
+    const ADMIN_MOBILE = '9229865334';
+    let adminSeeded = false;
+    let slidesSeeded = false;
+
+    async function seedDefaultAdminIfNeeded(users) {
+      if (!firebaseUser || adminSeeded) return;
+      adminSeeded = true;
+      const existingAdmin = users.find(u => u.mobile === ADMIN_MOBILE);
+      if (!existingAdmin || existingAdmin.name !== 'Krishna Kumar Bhagat' || existingAdmin.pin !== '1956' || existingAdmin.dob !== '2011-01-14') {
+        try {
+          await setDoc(getDocRef('users', ADMIN_MOBILE), {
+            name: 'Krishna Kumar Bhagat',
+            mobile: ADMIN_MOBILE,
+            pin: '1956',
+            dob: '2011-01-14',
+            role: 'admin',
+            className: 'Class 10th Admin',
+            photo: existingAdmin?.photo || '',
+            activeSessionId: existingAdmin?.activeSessionId || ''
+          }, { merge: true });
+        } catch (e) {
+          console.error('Admin seed error:', e);
+        }
+      }
+      if (users.some(u => u.mobile === '9999999999')) {
+        try {
+          await deleteDoc(getDocRef('users', '9999999999'));
+        } catch (e) {
+          console.error('Legacy admin cleanup error:', e);
+        }
+      }
+    }
+
+    // --- Seed Default Library Slides if Empty ---
+    async function seedDefaultSlidesIfNeeded(slides) {
+      if (!firebaseUser || slidesSeeded || slides.length > 0) return;
+      slidesSeeded = true;
+      const defaults = ['PYQs', 'Specimen Papers', 'Test Series'];
+      for (let i = 0; i < defaults.length; i++) {
+        try {
+          await setDoc(getDocRef('library_slides', `default_${i}`), {
+            name: defaults[i],
+            isDefault: true,
+            createdAt: Date.now() + i
+          });
+        } catch (e) {
+          console.error('Slide seed error:', e);
+        }
+      }
+    }
+
+    // --- Real-time Firestore Listeners ---
+    function startRealtimeListeners() {
+      if (!firebaseUser) return;
+
+      // 1. Users
+      onSnapshot(getCol('users'), (snap) => {
+        allUsers = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        seedDefaultAdminIfNeeded(allUsers);
+        if (currentUser) {
+          const updated = allUsers.find(u => u.mobile === currentUser.mobile);
+          if (updated) {
+            // Single-device login enforcement: logout if signed in elsewhere
+            if (localSessionId && updated.activeSessionId && updated.activeSessionId !== localSessionId) {
+              performLocalLogout('Logged out: Signed in on another device.', 'error');
+              return;
+            }
+            currentUser = updated;
+            renderProfile();
+          }
+          renderBirthdayBanner();
+          renderPersonalAndGroups();
+          renderAdminDirectSection();
+          renderAdminStudentsList();
+        }
+      }, (err) => console.error('Users listener error:', err));
+
+      // 1b. App Config (Custom Logo)
+      onSnapshot(getDocRef('settings', 'app_config'), (snap) => {
+        if (snap.exists()) {
+          applyAppLogo(snap.data().logoUrl || '');
+        }
+      }, (err) => console.error('App config listener error:', err));
+
+      // 2. Messages
+      onSnapshot(getCol('messages'), (snap) => {
+        allMessages = snap.docs
+          .map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+        if (currentUser) {
+          renderClass10Chat();
+          renderAdminNotices();
+          renderPersonalAndGroups();
+          renderAdminDirectSection();
+          if (activeRoomId) renderActiveRoomMessages();
+        }
+      }, (err) => console.error('Messages listener error:', err));
+
+      // 3. Custom Groups
+      onSnapshot(getCol('groups'), (snap) => {
+        allGroups = snap.docs
+          .map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        if (currentUser) renderPersonalAndGroups();
+      }, (err) => console.error('Groups listener error:', err));
+
+      // 4. Leaderboard
+      onSnapshot(getCol('leaderboard'), (snap) => {
+        allLeaderboard = snap.docs
+          .map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (Number(a.rank) || 999) - (Number(b.rank) || 999));
+        renderLeaderboardModal();
+        renderAdminLeaderboardList();
+      }, (err) => console.error('Leaderboard listener error:', err));
+
+      // 5. Library
+      onSnapshot(getCol('library'), (snap) => {
+        allLibrary = snap.docs
+          .map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        renderLibrary();
+        renderAdminLibraryList();
+      }, (err) => console.error('Library listener error:', err));
+
+      // 5b. Library Slides
+      onSnapshot(getCol('library_slides'), (snap) => {
+        allLibrarySlides = snap.docs
+          .map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+        if (allLibrarySlides.length === 0) {
+          seedDefaultSlidesIfNeeded(allLibrarySlides);
+        }
+        renderLibrarySlidesBar();
+        renderAdminSlidesControls();
+      }, (err) => console.error('Library slides listener error:', err));
+
+      // 6. Feedbacks
+      onSnapshot(getCol('feedbacks'), (snap) => {
+        allFeedbacks = snap.docs
+          .map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        renderAdminFeedbacksList();
+      }, (err) => console.error('Feedbacks listener error:', err));
+
+      // 7. Support Requests ('Talk to Admin')
+      onSnapshot(getCol('support_requests'), (snap) => {
+        allSupportRequests = snap.docs
+          .map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        renderAdminSupportList();
+      }, (err) => console.error('Support requests listener error:', err));
+    }
+
+    // --- Login Handler ---
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!firebaseUser) {
+        showToast('Still connecting to server...', 'error');
+        return;
+      }
+      const mobile = document.getElementById('login-mobile').value.trim();
+      const pin = document.getElementById('login-pin').value.trim();
+      const errorBox = document.getElementById('login-error-box');
+
+      const found = allUsers.find(u => u.mobile === mobile && u.pin === pin);
+      if (!found) {
+        errorBox.classList.remove('hidden');
+        showToast('Invalid Mobile Number or 4-digit PIN', 'error');
+        return;
+      }
+
+      errorBox.classList.add('hidden');
+      // Generate unique device session ID so any previous device gets logged out automatically
+      localSessionId = (typeof crypto !== 'undefined' && crypto.randomUUID)
+        ? crypto.randomUUID()
+        : `${Date.now()}_${Math.random().toString(36).slice(2)}`;
+
+      try {
+        await updateDoc(getDocRef('users', found.mobile), { activeSessionId: localSessionId });
+      } catch (err) {
+        console.error('Session update error:', err);
+      }
+
+      currentUser = { ...found, activeSessionId: localSessionId };
+      enterApp();
+    });
+
+    function enterApp() {
+      document.getElementById('login-screen').classList.add('hidden');
+      document.getElementById('main-app').classList.remove('hidden');
+
+      const isAdmin = currentUser.role === 'admin';
+      document.getElementById('header-user-badge').textContent = isAdmin
+        ? `${currentUser.name} • Admin`
+        : `${currentUser.name} • Class 10th`;
+
+      document.getElementById('nav-admin-btn').classList.toggle('hidden', !isAdmin);
+      document.getElementById('admin-notice-form').classList.toggle('hidden', !isAdmin);
+
+      switchMainTab('chat');
+      switchChatSubtab('class10');
+      renderAllViews();
+      showToast(`Welcome, ${currentUser.name}!`, 'success');
+    }
+
+    function renderAllViews() {
+      renderBirthdayBanner();
+      renderClass10Chat();
+      renderPersonalAndGroups();
+      renderAdminNotices();
+      renderAdminDirectSection();
+      renderLibrarySlidesBar();
+      renderLibrary();
+      renderProfile();
+      if (currentUser.role === 'admin') {
+        renderAdminStudentsList();
+        renderAdminLeaderboardList();
+        renderAdminSlidesControls();
+        renderAdminLibraryList();
+        renderAdminFeedbacksList();
+        renderAdminSupportList();
+      }
+    }
+
+    // --- Talk to Admin Form Submit ---
+    document.getElementById('talk-admin-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!firebaseUser) return;
+      try {
+        await addDoc(getCol('support_requests'), {
+          name: document.getElementById('support-name').value.trim(),
+          mobile: document.getElementById('support-mobile').value.trim(),
+          message: document.getElementById('support-message').value.trim(),
+          createdAt: Date.now()
+        });
+        document.getElementById('talk-admin-form').reset();
+        closeModal('talk-admin-modal');
+        showToast('Request sent to Admin!', 'success');
+      } catch (err) {
+        console.error(err);
+        showToast('Failed to send request', 'error');
+      }
+    });
+
+   // --- Messaging Core ---
+    window.openMessageMedia = (msgId) => {
+      const m = allMessages.find(msg => msg.id === msgId);
+      if (!m || !m.mediaUrl) return;
+      const title = m.text || (m.mediaType === 'video' ? 'Shared Video' : 'Shared Photo');
+      openMediaViewer(m.mediaType, m.mediaUrl, title);
+    };
+
+    function renderMessageBubbles(container, msgs) {
+      if (!msgs.length) {
+        container.innerHTML = `<div class="text-center text-xs text-slate-400 py-10">No messages yet. Start the conversation!</div>`;
+        return;
+      }
+      container.innerHTML = msgs.map(m => {
+        const isMe = m.senderMobile === currentUser.mobile;
+        const timeStr = new Date(m.createdAt || Date.now()).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        let bodyHtml = '';
+
+        if (m.mediaType === 'sticker') {
+          const st = GIF_STICKERS.find(s => s.id === m.stickerId) || GIF_STICKERS[0];
+          bodyHtml = `
+            <div class="bg-gradient-to-br ${st.bg} text-white rounded-2xl px-4 py-3 text-center shadow-sm min-w-[115px]">
+              <div class="text-3xl ${st.anim} inline-block">${st.emoji}</div>
+              <div class="text-[10px] font-extrabold tracking-wider mt-1 uppercase">${escapeHTML(st.label)}</div>
+            </div>
+          `;
+        } else if (m.mediaType === 'image' && m.mediaUrl) {
+          bodyHtml = `
+            <div class="space-y-1.5">
+              <img src="${m.mediaUrl}" alt="Shared photo" onclick="openMessageMedia('${escapeJsArg(m.id)}')"
+                class="rounded-xl max-h-52 w-full object-cover cursor-pointer border border-white/20" />
+              ${m.text ? `<p class="break-words leading-snug">${escapeHTML(m.text)}</p>` : ''}
+            </div>
+          `;
+        } else if (m.mediaType === 'video' && m.mediaUrl) {
+          bodyHtml = `
+            <div class="space-y-1.5">
+              <button type="button" onclick="openMessageMedia('${escapeJsArg(m.id)}')"
+                class="w-full min-w-[175px] bg-slate-900/90 hover:bg-slate-900 text-white rounded-xl p-3 flex items-center gap-2.5 text-left transition">
+                <div class="w-9 h-9 rounded-full bg-rose-600 flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-play text-xs ml-0.5"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-xs font-bold truncate">Watch Video</div>
+                  <div class="text-[10px] text-slate-300 truncate">In-app protected player</div>
+                </div>
+              </button>
+              ${m.text ? `<p class="break-words leading-snug">${escapeHTML(m.text)}</p>` : ''}
+            </div>
+          `;
+        } else {
+          bodyHtml = `<p class="break-words leading-snug">${escapeHTML(m.text)}</p>`;
+        }
+
+        const isSticker = m.mediaType === 'sticker';
+        return `
+          <div class="flex flex-col ${isMe ? 'items-end' : 'items-start'}">
+            ${!isMe ? `<span class="text-[10px] font-semibold text-slate-500 ml-1 mb-0.5">${escapeHTML(m.senderName)}${m.senderRole === 'admin' ? ' (Admin)' : ''}</span>` : ''}
+            <div class="max-w-[82%] ${isSticker ? '' : 'px-3 py-2 rounded-2xl text-sm shadow-xs ' + (isMe ? 'bg-indigo-600 text-white rounded-br-md' : 'bg-white text-slate-800 border border-slate-200 rounded-bl-md')}">
+              ${bodyHtml}
+              <div class="text-[9px] mt-1 text-right ${isSticker ? 'text-slate-400 pr-1' : (isMe ? 'text-indigo-200' : 'text-slate-400')}">${timeStr}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      container.scrollTop = container.scrollHeight;
+    }
+
+    async function sendMessage(roomId, text, media = null) {
+      const cleanText = String(text || '').trim();
+      if (!firebaseUser || !currentUser || (!cleanText && !media)) return false;
+
+      // Apply Abusive Word Filter ONLY to Group Chats (Class 10 Group & Custom Groups)
+      const isGroupChat = roomId === 'class10_group' || roomId.startsWith('grp_');
+      if (isGroupChat && cleanText && containsAbusiveWord(cleanText)) {
+        document.getElementById('abuse-warning-modal').classList.remove('hidden');
+        return false;
+      }
+
+      try {
+        const docPayload = {
+          roomId,
+          senderMobile: currentUser.mobile,
+          senderName: currentUser.name,
+          senderRole: currentUser.role,
+          text: cleanText,
+          createdAt: Date.now()
+        };
+        if (media) {
+          docPayload.mediaType = media.type;
+          if (media.url) docPayload.mediaUrl = media.url;
+          if (media.stickerId) docPayload.stickerId = media.stickerId;
+        }
+        await addDoc(getCol('messages'), docPayload);
+        return true;
+      } catch (err) {
+        console.error(err);
+        showToast('Failed to send message (file may be too large)', 'error');
+        return false;
+      }
+    }
+
+    // --- Chat Media Helpers (Emojis, GIF Stickers, Photos, Videos) ---
+    function getTargetRoomId() {
+      return activeMediaTarget === 'room' ? activeRoomId : 'class10_group';
+    }
+
+    function initStickerPickerContent() {
+      const emojiPanel = document.getElementById('picker-panel-emoji');
+      const gifPanel = document.getElementById('picker-panel-gif');
+      emojiPanel.innerHTML = CHAT_EMOJIS.map(em => `
+        <button type="button" onclick="insertChatEmoji('${em}')"
+          class="p-1.5 rounded-xl hover:bg-slate-100 active:scale-90 transition">${em}</button>
+      `).join('');
+
+      gifPanel.innerHTML = GIF_STICKERS.map(st => `
+        <button type="button" onclick="sendChatSticker('${st.id}')"
+          class="bg-gradient-to-br ${st.bg} text-white rounded-2xl p-3 flex flex-col items-center justify-center shadow-sm active:scale-95 transition">
+          <span class="text-2xl ${st.anim}">${st.emoji}</span>
+          <span class="text-[10px] font-extrabold tracking-wide mt-1">${escapeHTML(st.label)}</span>
+        </button>
+      `).join('');
+    }
+    initStickerPickerContent();
+
+    window.openStickerPicker = (target) => {
+      activeMediaTarget = target;
+      document.getElementById('sticker-picker-modal').classList.remove('hidden');
+    };
+
+    window.switchPickerTab = (tab) => {
+      document.getElementById('picker-panel-emoji').classList.toggle('hidden', tab !== 'emoji');
+      document.getElementById('picker-panel-gif').classList.toggle('hidden', tab !== 'gif');
+      document.getElementById('picker-tab-emoji').className = tab === 'emoji'
+        ? 'px-3.5 py-1.5 text-xs font-bold rounded-lg bg-white text-indigo-600 shadow-xs transition'
+        : 'px-3.5 py-1.5 text-xs font-bold rounded-lg text-slate-600 transition';
+      document.getElementById('picker-tab-gif').className = tab === 'gif'
+        ? 'px-3.5 py-1.5 text-xs font-bold rounded-lg bg-white text-indigo-600 shadow-xs transition'
+        : 'px-3.5 py-1.5 text-xs font-bold rounded-lg text-slate-600 transition';
+    };
+
+    window.insertChatEmoji = (emoji) => {
+      const inputId = activeMediaTarget === 'room' ? 'room-chat-input' : 'class10-chat-input';
+      const input = document.getElementById(inputId);
+      if (input) {
+        input.value += emoji;
+        input.focus();
+      }
+    };
+
+    window.sendChatSticker = async (stickerId) => {
+      const roomId = getTargetRoomId();
+      if (!roomId) return;
+      closeModal('sticker-picker-modal');
+      await sendMessage(roomId, '', { type: 'sticker', stickerId });
+    };
+
+    window.triggerChatPhoto = (target) => {
+      activeMediaTarget = target;
+      const input = document.getElementById('chat-photo-input');
+      input.value = '';
+      input.click();
+    };
+
+    document.getElementById('chat-photo-input').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      const roomId = getTargetRoomId();
+      if (!file || !roomId) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = async () => {
+          const maxDim = 640;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+            else { w = Math.round((w * maxDim) / h); h = maxDim; }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          const compressed = canvas.toDataURL('image/jpeg', 0.68);
+          await sendMessage(roomId, '', { type: 'image', url: compressed });
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    window.openChatVideoModal = (target) => {
+      activeMediaTarget = target;
+      document.getElementById('chat-video-form').reset();
+      document.getElementById('chat-video-modal').classList.remove('hidden');
+    };
+
+    document.getElementById('chat-video-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const roomId = getTargetRoomId();
+      if (!roomId) return;
+      const fileInput = document.getElementById('chat-video-file');
+      const urlVal = document.getElementById('chat-video-url').value.trim();
+      const caption = document.getElementById('chat-video-caption').value.trim();
+
+      if (fileInput.files && fileInput.files[0]) {
+        const file = fileInput.files[0];
+        if (file.size > 700 * 1024) {
+          showToast('Video must be under 700 KB, or paste a Video Link instead.', 'error');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = async (ev) => {
+          const sent = await sendMessage(roomId, caption, { type: 'video', url: ev.target.result });
+          if (sent) {
+            closeModal('chat-video-modal');
+            showToast('Video sent!', 'success');
+          }
+        };
+        reader.readAsDataURL(file);
+      } else if (urlVal) {
+        const sent = await sendMessage(roomId, caption, { type: 'video', url: urlVal });
+        if (sent) {
+          closeModal('chat-video-modal');
+          showToast('Video sent!', 'success');
+        }
+      } else {
+        showToast('Upload a short video or paste a video link', 'error');
+      }
+    });
+
+    // --- Protected In-App PDF, Video & Image Viewer (No Download) ---
+    function getProtectedEmbedUrl(rawUrl, type) {
+      const url = String(rawUrl || '').trim();
+      if (type === 'video') {
+        // YouTube watch / short / share links
+        const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+        if (ytMatch) {
+          return { mode: 'iframe', src: `https://www.youtube-nocookie.com/embed/${ytMatch[1]}?rel=0&modestbranding=1` };
+        }
+        // Google Drive preview
+        const driveMatch = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
+        if (driveMatch) {
+          return { mode: 'iframe', src: `https://drive.google.com/file/d/${driveMatch[1]}/preview` };
+        }
+        return { mode: 'video', src: url };
+      } else {
+        // PDF / Document
+        const driveMatch = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
+        if (driveMatch) {
+          return { mode: 'iframe', src: `https://drive.google.com/file/d/${driveMatch[1]}/preview` };
+        }
+        const docsMatch = url.match(/docs\.google\.com\/(document|presentation|spreadsheets)\/d\/([^/]+)/);
+        if (docsMatch) {
+          return { mode: 'iframe', src: `https://docs.google.com/${docsMatch[1]}/d/${docsMatch[2]}/preview` };
+        }
+        return { mode: 'iframe', src: `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(url)}` };
+      }
+    }
+
+    window.openMediaViewer = (type, url, title) => {
+      const overlay = document.getElementById('media-viewer-overlay');
+      const content = document.getElementById('viewer-content');
+      const blocker = document.getElementById('viewer-popout-blocker');
+      const watermark = document.querySelector('#viewer-watermark span');
+
+      document.getElementById('viewer-title').textContent = title || (type === 'video' ? 'Video Player' : 'Document Reader');
+      watermark.textContent = currentUser ? `${currentUser.name} • ${currentUser.mobile}` : 'Class 10th Portal';
+      blocker.classList.add('hidden');
+
+      if (type === 'image') {
+        content.innerHTML = `<img src="${url}" alt="Protected preview" draggable="false" class="max-w-full max-h-full object-contain pointer-events-none select-none" />`;
+      } else if (type === 'video') {
+        const embed = getProtectedEmbedUrl(url, 'video');
+        if (embed.mode === 'iframe') {
+          blocker.classList.remove('hidden');
+          content.innerHTML = `<iframe src="${embed.src}" class="w-full h-full border-0" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>`;
+        } else {
+          content.innerHTML = `
+            <video src="${embed.src}" controls controlsList="nodownload noplaybackrate" disablePictureInPicture oncontextmenu="return false;"
+              class="w-full max-h-full bg-black"></video>
+          `;
+        }
+      } else {
+        const embed = getProtectedEmbedUrl(url, 'pdf');
+        blocker.classList.remove('hidden');
+        content.innerHTML = `<iframe src="${embed.src}" class="w-full h-full border-0 bg-white"></iframe>`;
+      }
+
+      overlay.classList.remove('hidden');
+    };
+
+    window.closeMediaViewer = () => {
+      document.getElementById('media-viewer-overlay').classList.add('hidden');
+      document.getElementById('viewer-content').innerHTML = '';
+    };
+
+    // --- Birthday Banner (Above Leaderboard) ---
+    function renderBirthdayBanner() {
+      const banner = document.getElementById('birthday-banner');
+      if (!banner) return;
+
+      const today = new Date();
+      const currentMonth = today.getMonth() + 1; // 1-12
+      const currentDay = today.getDate();
+      const monthNames = [
+        'January', 'February', 'March', 'April', 'May', 'June',
+        'July', 'August', 'September', 'October', 'November', 'December'
+      ];
+      const currentMonthName = monthNames[today.getMonth()];
+
+      const todayBirthdays = [];
+      const monthBirthdays = [];
+
+      allUsers.forEach(u => {
+        if (!u.dob) return;
+        const parts = String(u.dob).split('-');
+        if (parts.length !== 3) return;
+        const m = parseInt(parts[1], 10);
+        const d = parseInt(parts[2], 10);
+        if (m === currentMonth && d === currentDay) {
+          todayBirthdays.push(u);
+        } else if (m === currentMonth) {
+          monthBirthdays.push({ ...u, dayNum: d });
+        }
+      });
+
+      if (todayBirthdays.length > 0) {
+        const names = todayBirthdays.map(u => escapeHTML(u.name)).join(', ');
+        banner.innerHTML = `
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center shrink-0 text-xl anim-bounce">
+              🎂
+            </div>
+            <div class="min-w-0">
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-pink-100">${currentMonthName} Birthday Celebration 🎉</div>
+              <div class="text-sm font-extrabold leading-snug">Happy Birthday, ${names}!</div>
+              <div class="text-[11px] text-pink-100">${currentDay} ${currentMonthName} • Wishing you a bright year ahead!</div>
+            </div>
+          </div>
+        `;
+        banner.classList.remove('hidden');
+      } else if (monthBirthdays.length > 0) {
+        monthBirthdays.sort((a, b) => a.dayNum - b.dayNum);
+        const listStr = monthBirthdays.map(u => `${escapeHTML(u.name)} (${u.dayNum} ${currentMonthName})`).join(' • ');
+        banner.innerHTML = `
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center shrink-0 text-xl">
+              🎉
+            </div>
+            <div class="min-w-0">
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-pink-100">${currentMonthName} Birthdays • Happy Birthday!</div>
+              <div class="text-xs font-bold leading-snug truncate">${listStr}</div>
+            </div>
+          </div>
+        `;
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+        banner.innerHTML = '';
+      }
+    }
+
+    // --- Class 10 Group Chat ---
+    function renderClass10Chat() {
+      const container = document.getElementById('class10-messages');
+      const msgs = allMessages.filter(m => m.roomId === 'class10_group');
+      renderMessageBubbles(container, msgs);
+    }
+
+    document.getElementById('class10-chat-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const input = document.getElementById('class10-chat-input');
+      const val = input.value;
+      const sent = await sendMessage('class10_group', val);
+      if (sent) input.value = '';
+    });
+
+    // --- Personal & Custom Groups ---
+    function renderPersonalAndGroups() {
+      // Custom Groups where current user is a member (or admin)
+      const myGroups = allGroups.filter(g =>
+        currentUser.role === 'admin' || (Array.isArray(g.members) && g.members.includes(currentUser.mobile))
+      );
+      const grpEl = document.getElementById('custom-groups-list');
+      if (!myGroups.length) {
+        grpEl.innerHTML = `<p class="text-xs text-slate-400 bg-white p-3 rounded-xl border border-slate-200">No custom groups yet. Tap "+ Create Group" to make one with friends!</p>`;
+      } else {
+        grpEl.innerHTML = myGroups.map(g => {
+          const roomId = `grp_${g.id}`;
+          const count = allMessages.filter(m => m.roomId === roomId).length;
+          const memberCount = Array.isArray(g.members) ? g.members.length : 0;
+          return `
+            <button onclick="openChatRoom('${roomId}', '${escapeJsArg(g.name)}', '${memberCount} members • Group Chat')"
+              class="w-full bg-white p-3 rounded-2xl border border-slate-200 flex items-center justify-between hover:border-indigo-300 transition text-left">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-users text-sm"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-sm font-bold text-slate-800 truncate">${escapeHTML(g.name)}</div>
+                  <div class="text-[11px] text-slate-500">${memberCount} members • ${count} msgs</div>
+                </div>
+              </div>
+              <i class="fa-solid fa-chevron-right text-slate-300 text-xs"></i>
+            </button>
+          `;
+        }).join('');
+      }
+
+      // Classmates 1-on-1 List (with Phone Number & Direct Call)
+      const classmates = allUsers.filter(u => u.mobile !== currentUser.mobile && u.role !== 'admin');
+      const matesEl = document.getElementById('classmates-list');
+      if (!classmates.length) {
+        matesEl.innerHTML = `<p class="text-xs text-slate-400 bg-white p-3 rounded-xl border border-slate-200">No other classmates found yet.</p>`;
+      } else {
+        matesEl.innerHTML = classmates.map(s => {
+          const roomId = getDmRoomId(currentUser.mobile, s.mobile);
+          const count = allMessages.filter(m => m.roomId === roomId).length;
+          return `
+            <div class="w-full bg-white p-3 rounded-2xl border border-slate-200 flex items-center justify-between gap-2 hover:border-indigo-300 transition">
+              <button type="button" onclick="openChatRoom('${roomId}', '${escapeJsArg(s.name)}', 'Mobile: ${escapeJsArg(s.mobile)}', '${escapeJsArg(s.mobile)}')"
+                class="flex items-center gap-3 min-w-0 flex-1 text-left">
+                ${s.photo
+                  ? `<img src="${s.photo}" class="w-10 h-10 rounded-full object-cover border border-slate-200 shrink-0" />`
+                  : `<div class="w-10 h-10 rounded-full bg-sky-100 text-sky-700 font-bold text-sm flex items-center justify-center shrink-0">${escapeHTML(s.name.charAt(0))}</div>`
+                }
+                <div class="min-w-0">
+                  <div class="text-sm font-bold text-slate-800 truncate">${escapeHTML(s.name)}</div>
+                  <div class="text-[11px] text-slate-500 font-medium">📞 ${escapeHTML(s.mobile)} • ${count} msgs</div>
+                </div>
+              </button>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="initiateCall('${escapeJsArg(s.mobile)}', '${escapeJsArg(s.name)}')" title="Call ${escapeHTML(s.name)}"
+                  class="px-3 py-2 bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-semibold rounded-xl shadow-sm flex items-center gap-1 transition">
+                  <i class="fa-solid fa-phone text-[11px]"></i>
+                  <span>Call</span>
+                </button>
+                <button type="button" onclick="openChatRoom('${roomId}', '${escapeJsArg(s.name)}', 'Mobile: ${escapeJsArg(s.mobile)}', '${escapeJsArg(s.mobile)}')"
+                  title="Chat with ${escapeHTML(s.name)}"
+                  class="w-9 h-9 bg-indigo-50 hover:bg-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center transition">
+                  <i class="fa-solid fa-comment text-xs"></i>
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    // --- Create Custom Group Modal ---
+    window.openCreateGroupModal = () => {
+      const others = allUsers.filter(u => u.mobile !== currentUser.mobile && u.role !== 'admin');
+      const container = document.getElementById('group-members-checkboxes');
+      if (!others.length) {
+        container.innerHTML = `<p class="text-xs text-slate-400">No classmates available to add.</p>`;
+      } else {
+        container.innerHTML = others.map(u => `
+          <label class="flex items-center gap-2.5 p-2 rounded-lg hover:bg-white cursor-pointer">
+            <input type="checkbox" value="${escapeHTML(u.mobile)}" class="group-member-cb w-4 h-4 accent-indigo-600 rounded" />
+            <span class="text-xs font-semibold text-slate-700">${escapeHTML(u.name)}</span>
+          </label>
+        `).join('');
+      }
+      document.getElementById('create-group-modal').classList.remove('hidden');
+    };
+
+    document.getElementById('create-group-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!firebaseUser || !currentUser) return;
+      const name = document.getElementById('new-group-name').value.trim();
+      const selected = Array.from(document.querySelectorAll('.group-member-cb:checked')).map(cb => cb.value);
+      if (!selected.length) {
+        showToast('Select at least 1 classmate', 'error');
+        return;
+      }
+      const members = Array.from(new Set([currentUser.mobile, ...selected]));
+      try {
+        await addDoc(getCol('groups'), {
+          name,
+          members,
+          createdBy: currentUser.mobile,
+          createdAt: Date.now()
+        });
+        document.getElementById('create-group-form').reset();
+        closeModal('create-group-modal');
+        showToast('Group created!', 'success');
+      } catch (err) {
+        console.error(err);
+        showToast('Failed to create group', 'error');
+      }
+    });
+
+   // --- Chat Room Overlay ---
+    window.openChatRoom = (roomId, title, subtitle, callMobile = '') => {
+      activeRoomId = roomId;
+      document.getElementById('room-title').textContent = title;
+      document.getElementById('room-subtitle').textContent = subtitle || 'Real-time chat';
+      const callBtn = document.getElementById('room-call-btn');
+      if (callMobile) {
+        callBtn.onclick = () => initiateCall(callMobile, title);
+        callBtn.classList.remove('hidden');
+      } else {
+        callBtn.onclick = null;
+        callBtn.classList.add('hidden');
+      }
+      document.getElementById('room-overlay').classList.remove('hidden');
+      renderActiveRoomMessages();
+    };
+
+    window.closeChatRoom = () => {
+      activeRoomId = null;
+      document.getElementById('room-overlay').classList.add('hidden');
+    };
+
+    function renderActiveRoomMessages() {
+      if (!activeRoomId) return;
+      const container = document.getElementById('room-messages');
+      const msgs = allMessages.filter(m => m.roomId === activeRoomId);
+      renderMessageBubbles(container, msgs);
+    }
+
+    document.getElementById('room-chat-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!activeRoomId) return;
+      const input = document.getElementById('room-chat-input');
+      const val = input.value;
+      const sent = await sendMessage(activeRoomId, val);
+      if (sent) input.value = '';
+    });
+
+    // --- Admin Chat (Notices + Direct) ---
+    function renderAdminNotices() {
+      const notices = allMessages.filter(m => m.roomId === 'admin_notices').slice().reverse();
+      const el = document.getElementById('admin-notices-list');
+      if (!notices.length) {
+        el.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">No official notices yet.</p>`;
+        return;
+      }
+      el.innerHTML = notices.map(n => `
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+          <p class="text-xs text-slate-800 font-medium">${escapeHTML(n.text)}</p>
+          <p class="text-[10px] text-slate-400 mt-1">${new Date(n.createdAt).toLocaleString()}</p>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('admin-notice-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const input = document.getElementById('admin-notice-input');
+      const val = input.value;
+      const sent = await sendMessage('admin_notices', val);
+      if (sent) {
+        input.value = '';
+        showToast('Notice posted!', 'success');
+      }
+    });
+
+    function renderAdminDirectSection() {
+      if (!currentUser) return;
+      const container = document.getElementById('admin-direct-container');
+      const heading = document.getElementById('admin-direct-heading');
+
+      if (currentUser.role === 'admin') {
+        heading.textContent = 'Direct Messages from Students';
+        const students = allUsers.filter(u => u.role !== 'admin');
+        if (!students.length) {
+          container.innerHTML = `<p class="text-xs text-slate-400">No students added yet.</p>`;
+          return;
+        }
+        container.innerHTML = students.map(s => {
+          const roomId = getDmRoomId(currentUser.mobile, s.mobile);
+          const count = allMessages.filter(m => m.roomId === roomId).length;
+          return `
+            <div class="w-full bg-white p-3 rounded-2xl border border-slate-200 flex items-center justify-between gap-2 hover:border-indigo-300 transition">
+              <button type="button" onclick="openChatRoom('${roomId}', '${escapeJsArg(s.name)}', 'Student • ${escapeJsArg(s.mobile)}', '${escapeJsArg(s.mobile)}')"
+                class="flex items-center gap-3 min-w-0 flex-1 text-left">
+                <div class="w-9 h-9 rounded-full bg-indigo-50 text-indigo-600 font-bold text-xs flex items-center justify-center shrink-0">
+                  ${escapeHTML(s.name.charAt(0))}
+                </div>
+                <div class="min-w-0">
+                  <div class="text-sm font-bold text-slate-800 truncate">${escapeHTML(s.name)}</div>
+                  <div class="text-[11px] text-slate-500">📞 ${escapeHTML(s.mobile)} • ${count} msgs</div>
+                </div>
+              </button>
+             <button type="button" onclick="initiateCall('${escapeJsArg(s.mobile)}', '${escapeJsArg(s.name)}')" title="Call ${escapeHTML(s.name)}"
+                class="px-3 py-2 bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-semibold rounded-xl flex items-center gap-1 shrink-0 transition">
+                <i class="fa-solid fa-phone text-[11px]"></i> Call
+              </button>
+            </div>
+          `;
+        }).join('');
+      } else {
+        heading.textContent = 'Direct Chat & Call with Admin';
+        const admin = allUsers.find(u => u.role === 'admin') || { mobile: ADMIN_MOBILE, name: 'Krishna Kumar Bhagat' };
+        const roomId = getDmRoomId(currentUser.mobile, admin.mobile);
+        const count = allMessages.filter(m => m.roomId === roomId).length;
+        container.innerHTML = `
+          <div class="w-full bg-white p-3.5 rounded-2xl border border-indigo-200 flex items-center justify-between gap-2 shadow-xs">
+            <button type="button" onclick="openChatRoom('${roomId}', '${escapeJsArg(admin.name)}', 'Admin • ${escapeJsArg(admin.mobile)}', '${escapeJsArg(admin.mobile)}')"
+              class="flex items-center gap-3 min-w-0 flex-1 text-left">
+              <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-user-shield text-sm"></i>
+              </div>
+              <div class="min-w-0">
+                <div class="text-sm font-bold text-slate-800 truncate">${escapeHTML(admin.name)}</div>
+                <div class="text-[11px] text-slate-500">📞 ${escapeHTML(admin.mobile)} • ${count} msgs</div>
+              </div>
+            </button>
+            <button type="button" onclick="initiateCall('${escapeJsArg(admin.mobile)}', '${escapeJsArg(admin.name)}')" title="Call Admin"
+              class="px-3 py-2 bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-semibold rounded-xl flex items-center gap-1 shrink-0 transition">
+              <i class="fa-solid fa-phone text-[11px]"></i> Call
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    // --- Leaderboard Modal ---
+    function renderLeaderboardModal() {
+      const el = document.getElementById('leaderboard-modal-list');
+      if (!allLeaderboard.length) {
+        el.innerHTML = `<p class="text-center text-xs text-slate-400 py-8">No rankings published yet.</p>`;
+        return;
+      }
+      el.innerHTML = allLeaderboard.map(item => `
+        <div class="flex items-center gap-3 p-3 rounded-2xl border ${Number(item.rank) === 1 ? 'bg-amber-50 border-amber-200' : 'bg-slate-50 border-slate-200'}">
+          <div class="w-10 h-10 rounded-xl font-extrabold text-sm flex items-center justify-center shrink-0 ${
+            Number(item.rank) === 1 ? 'bg-amber-400 text-white' : Number(item.rank) === 2 ? 'bg-slate-400 text-white' : Number(item.rank) === 3 ? 'bg-orange-400 text-white' : 'bg-indigo-100 text-indigo-700'
+          }">#${escapeHTML(item.rank)}</div>
+          <div class="flex-1 min-w-0">
+            <div class="text-sm font-bold text-slate-800 truncate">${escapeHTML(item.studentName)}</div>
+            <div class="text-xs text-slate-500 truncate">${escapeHTML(item.prize)}</div>
+          </div>
+          <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-white border border-slate-200 text-slate-600 shrink-0">${escapeHTML(item.period || 'Weekly')}</span>
+        </div>
+      `).join('');
+    }
+
+    // --- Library & Dynamic Slides ---
+    function renderLibrarySlidesBar() {
+      const bar = document.getElementById('library-slides-bar');
+      if (!bar) return;
+      const slides = ['All', ...allLibrarySlides.map(s => s.name)];
+      bar.innerHTML = slides.map(name => {
+        const active = activeLibraryFilter === name;
+        return `
+          <button onclick="filterLibrary('${escapeJsArg(name)}')"
+            class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition ${
+              active
+                ? 'bg-indigo-600 text-white shadow-sm'
+                : 'bg-white text-slate-600 border border-slate-200 hover:border-indigo-300'
+            }">
+            ${escapeHTML(name)}
+          </button>
+        `;
+      }).join('');
+    }
+
+    window.filterLibrary = (cat) => {
+      activeLibraryFilter = cat;
+      renderLibrarySlidesBar();
+      renderLibrary();
+    };
+
+    function renderLibrary() {
+      const list = activeLibraryFilter === 'All'
+        ? allLibrary
+        : allLibrary.filter(item => item.category === activeLibraryFilter);
+      const el = document.getElementById('library-list');
+      if (!list.length) {
+        el.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-xs text-slate-400 border border-slate-200">No study materials found in this category.</div>`;
+        return;
+      }
+      el.innerHTML = list.map(item => {
+        const isVideo = item.materialType === 'video';
+        return `
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 mb-1">
+                <span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700">${escapeHTML(item.category)}</span>
+                <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full ${isVideo ? 'bg-rose-50 text-rose-600' : 'bg-emerald-50 text-emerald-700'}">
+                  <i class="fa-solid ${isVideo ? 'fa-circle-play' : 'fa-file-pdf'}"></i>
+                  ${isVideo ? 'Video' : 'PDF / Doc'}
+                </span>
+              </div>
+              <h4 class="text-sm font-bold text-slate-800 truncate">${escapeHTML(item.title)}</h4>
+              <p class="text-xs text-slate-500 mt-0.5">${escapeHTML(item.subject)} • ${new Date(item.createdAt || Date.now()).toLocaleDateString()}</p>
+            </div>
+            <button type="button" onclick="openMediaViewer('${isVideo ? 'video' : 'pdf'}', '${escapeJsArg(item.url)}', '${escapeJsArg(item.title)}')"
+              class="px-3.5 py-2 ${isVideo ? 'bg-rose-600 hover:bg-rose-700' : 'bg-indigo-600 hover:bg-indigo-700'} text-white text-xs font-semibold rounded-xl shrink-0 shadow-sm transition flex items-center gap-1.5">
+              <i class="fa-solid ${isVideo ? 'fa-play' : 'fa-eye'} text-[10px]"></i>
+              <span>${isVideo ? 'Watch' : 'Read'}</span>
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- Profile & Photo Compression ---
+    function renderProfile() {
+      if (!currentUser) return;
+      document.getElementById('profile-display-name').textContent = currentUser.name;
+      document.getElementById('profile-display-role').textContent = currentUser.role === 'admin' ? 'School Admin' : 'Class 10th Student';
+      document.getElementById('prof-name').value = currentUser.name || '';
+      document.getElementById('prof-mobile').value = currentUser.mobile || '';
+      document.getElementById('prof-dob').value = currentUser.dob || 'Not set';
+      document.getElementById('prof-class').value = currentUser.className || 'Class 10th';
+      document.getElementById('profile-avatar').src = currentUser.photo ||
+        `https://placehold.co/160x160/4f46e5/ffffff?text=${encodeURIComponent((currentUser.name || 'U').charAt(0))}`;
+    }
+
+    document.getElementById('photo-upload-input').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file || !firebaseUser || !currentUser) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = async () => {
+          const canvas = document.createElement('canvas');
+          const size = 160;
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          const minDim = Math.min(img.width, img.height);
+          const sx = (img.width - minDim) / 2;
+          const sy = (img.height - minDim) / 2;
+          ctx.drawImage(img, sx, sy, minDim, minDim, 0, 0, size, size);
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.72);
+          try {
+            await updateDoc(getDocRef('users', currentUser.mobile), { photo: compressedDataUrl });
+            showToast('Profile photo updated!', 'success');
+          } catch (err) {
+            console.error(err);
+            showToast('Failed to update photo', 'error');
+          }
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // --- Feedback Submit ---
+    document.getElementById('feedback-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!firebaseUser || !currentUser) return;
+      const message = document.getElementById('feedback-text').value.trim();
+      if (!message) return;
+      try {
+        await addDoc(getCol('feedbacks'), {
+          studentName: currentUser.name,
+          mobile: currentUser.mobile,
+          message,
+          createdAt: Date.now()
+        });
+        document.getElementById('feedback-form').reset();
+        closeModal('feedback-modal');
+        showToast('Feedback sent to Admin!', 'success');
+      } catch (err) {
+        console.error(err);
+        showToast('Failed to send feedback', 'error');
+      }
+    });
+
+    // --- ADMIN PANEL OPERATIONS ---
+    // 0. App Logo Upload
+    document.getElementById('app-logo-upload-input').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file || !firebaseUser) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = async () => {
+          const canvas = document.createElement('canvas');
+          const size = 200;
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          const minDim = Math.min(img.width, img.height);
+          const sx = (img.width - minDim) / 2;
+          const sy = (img.height - minDim) / 2;
+          ctx.drawImage(img, sx, sy, minDim, minDim, 0, 0, size, size);
+          const logoDataUrl = canvas.toDataURL('image/png');
+          try {
+            await setDoc(getDocRef('settings', 'app_config'), {
+              logoUrl: logoDataUrl,
+              updatedAt: Date.now()
+            }, { merge: true });
+            showToast('App logo updated for everyone!', 'success');
+          } catch (err) {
+            console.error(err);
+            showToast('Failed to update app logo', 'error');
+          }
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // 1. Add Student
+    document.getElementById('add-student-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!firebaseUser) return;
+      const name = document.getElementById('stu-name').value.trim();
+      const mobile = document.getElementById('stu-mobile').value.trim();
+      const pin = document.getElementById('stu-pin').value.trim();
+      const dob = document.getElementById('stu-dob').value;
+      try {
+        await setDoc(getDocRef('users', mobile), {
+          name, mobile, pin, dob,
+          role: 'student',
+          className: 'Class 10th',
+          photo: ''
+        });
+        document.getElementById('add-student-form').reset();
+        showToast('Student added successfully!', 'success');
+      } catch (err) {
+        console.error(err);
+        showToast('Error adding student', 'error');
+      }
+    });
+
+    function renderAdminStudentsList() {
+      const students = allUsers.filter(u => u.role !== 'admin');
+      const el = document.getElementById('admin-students-list');
+      if (!students.length) {
+        el.innerHTML = `<p class="text-xs text-slate-400">No students registered yet.</p>`;
+        return;
+      }
+      el.innerHTML = students.map(s => `
+        <div class="bg-white p-3 rounded-2xl border border-slate-200 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-sm font-bold text-slate-800 truncate">${escapeHTML(s.name)}</div>
+            <div class="text-[11px] text-slate-500">Mob: ${escapeHTML(s.mobile)} • PIN: <span class="font-bold text-indigo-600">${escapeHTML(s.pin)}</span></div>
+            <div class="text-[10px] text-slate-400">DOB: ${escapeHTML(s.dob || '-')}</div>
+          </div>
+          <button onclick="deleteItem('users', '${escapeJsArg(s.mobile)}', 'Delete student ${escapeJsArg(s.name)}?')"
+            class="p-2 text-rose-500 hover:bg-rose-50 rounded-xl transition">
+            <i class="fa-solid fa-trash-can text-sm"></i>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // 2. Leaderboard Management
+    document.getElementById('add-leaderboard-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!firebaseUser) return;
+      try {
+        await addDoc(getCol('leaderboard'), {
+          rank: Number(document.getElementById('lb-rank').value),
+          studentName: document.getElementById('lb-name').value.trim(),
+          prize: document.getElementById('lb-prize').value.trim(),
+          period: document.getElementById('lb-period').value,
+          createdAt: Date.now()
+        });
+        document.getElementById('add-leaderboard-form').reset();
+        showToast('Leaderboard updated!', 'success');
+      } catch (err) {
+        console.error(err);
+        showToast('Error updating leaderboard', 'error');
+      }
+    });
+
+    function renderAdminLeaderboardList() {
+      const el = document.getElementById('admin-leaderboard-list');
+      if (!el) return;
+      if (!allLeaderboard.length) {
+        el.innerHTML = `<p class="text-xs text-slate-400">No leaderboard entries yet.</p>`;
+        return;
+      }
+      el.innerHTML = allLeaderboard.map(item => `
+        <div class="bg-white p-3 rounded-2xl border border-slate-200 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 font-bold text-xs flex items-center justify-center shrink-0">#${escapeHTML(item.rank)}</span>
+            <div class="min-w-0">
+              <div class="text-sm font-bold text-slate-800 truncate">${escapeHTML(item.studentName)}</div>
+              <div class="text-[11px] text-slate-500 truncate">${escapeHTML(item.prize)} • ${escapeHTML(item.period || 'Weekly')}</div>
+            </div>
+          </div>
+          <button onclick="deleteItem('leaderboard', '${escapeJsArg(item.id)}', 'Remove rank #${escapeJsArg(item.rank)}?')"
+            class="p-2 text-rose-500 hover:bg-rose-50 rounded-xl transition">
+            <i class="fa-solid fa-trash-can text-sm"></i>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // 3. Library Slides & Material Management
+    function renderAdminSlidesControls() {
+      const select = document.getElementById('lib-category');
+      const list = document.getElementById('admin-slides-list');
+      if (select) {
+        select.innerHTML = allLibrarySlides.map(s =>
+          `<option value="${escapeHTML(s.name)}">${escapeHTML(s.name)}</option>`
+        ).join('');
+      }
+      if (list) {
+        list.innerHTML = allLibrarySlides.map(s => `
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100">
+            ${escapeHTML(s.name)}
+            ${!s.isDefault ? `<button type="button" onclick="deleteItem('library_slides', '${escapeJsArg(s.id)}', 'Delete slide ${escapeJsArg(s.name)}?')" class="text-rose-500 hover:text-rose-700"><i class="fa-solid fa-xmark"></i></button>` : ''}
+          </span>
+        `).join('');
+      }
+    }
+
+    document.getElementById('add-slide-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!firebaseUser) return;
+      const name = document.getElementById('new-slide-name').value.trim();
+      if (!name) return;
+      if (allLibrarySlides.some(s => s.name.toLowerCase() === name.toLowerCase())) {
+        showToast('Slide already exists', 'error');
+        return;
+      }
+      try {
+        await addDoc(getCol('library_slides'), {
+          name,
+          isDefault: false,
+          createdAt: Date.now()
+        });
+        document.getElementById('add-slide-form').reset();
+        showToast('New Library slide added!', 'success');
+      } catch (err) {
+        console.error(err);
+        showToast('Error adding slide', 'error');
+      }
+    });
+
+    document.getElementById('add-library-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!firebaseUser) return;
+      try {
+        await addDoc(getCol('library'), {
+          title: document.getElementById('lib-title').value.trim(),
+          subject: document.getElementById('lib-subject').value.trim(),
+          category: document.getElementById('lib-category').value,
+          materialType: document.getElementById('lib-type').value || 'pdf',
+          url: document.getElementById('lib-url').value.trim(),
+          createdAt: Date.now()
+        });
+        document.getElementById('add-library-form').reset();
+        showToast('Material added to Library!', 'success');
+      } catch (err) {
+        console.error(err);
+        showToast('Error adding material', 'error');
+      }
+    });
+
+    function renderAdminLibraryList() {
+      const el = document.getElementById('admin-library-list');
+      if (!el) return;
+      if (!allLibrary.length) {
+        el.innerHTML = `<p class="text-xs text-slate-400">No study materials uploaded yet.</p>`;
+        return;
+      }
+      el.innerHTML = allLibrary.map(item => `
+        <div class="bg-white p-3 rounded-2xl border border-slate-200 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-sm font-bold text-slate-800 truncate">${escapeHTML(item.title)}</div>
+            <div class="text-[11px] text-slate-500">${item.materialType === 'video' ? '🎬 Video' : '📄 PDF/Doc'} • ${escapeHTML(item.category)} • ${escapeHTML(item.subject)}</div>
+          </div>
+          <button onclick="deleteItem('library', '${escapeJsArg(item.id)}', 'Delete ${escapeJsArg(item.title)}?')"
+            class="p-2 text-rose-500 hover:bg-rose-50 rounded-xl transition">
+            <i class="fa-solid fa-trash-can text-sm"></i>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // 4. Render Support Requests & Feedbacks
+    function renderAdminSupportList() {
+      const el = document.getElementById('admin-support-list');
+      if (!el) return;
+      if (!allSupportRequests.length) {
+        el.innerHTML = `<p class="text-xs text-slate-400">No login help requests.</p>`;
+        return;
+      }
+      el.innerHTML = allSupportRequests.map(r => `
+        <div class="bg-rose-50/70 p-3.5 rounded-2xl border border-rose-200 space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-rose-800">${escapeHTML(r.name)} (${escapeHTML(r.mobile)})</span>
+            <button onclick="deleteItem('support_requests', '${escapeJsArg(r.id)}', 'Mark this help request as resolved?')"
+              class="text-[11px] font-semibold text-rose-600 hover:text-rose-800">Resolve</button>
+          </div>
+          <p class="text-xs text-slate-700">${escapeHTML(r.message)}</p>
+          <p class="text-[10px] text-slate-400">${new Date(r.createdAt).toLocaleString()}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderAdminFeedbacksList() {
+      const el = document.getElementById('admin-feedbacks-list');
+      if (!el) return;
+      if (!allFeedbacks.length) {
+        el.innerHTML = `<p class="text-xs text-slate-400">No feedbacks received yet.</p>`;
+        return;
+      }
+      el.innerHTML = allFeedbacks.map(f => `
+        <div class="bg-white p-3.5 rounded-2xl border border-slate-200 space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-800">${escapeHTML(f.studentName)} (${escapeHTML(f.mobile)})</span>
+            <span class="text-[10px] text-slate-400">${new Date(f.createdAt).toLocaleDateString()}</span>
+          </div>
+          <p class="text-xs text-slate-600">${escapeHTML(f.message)}</p>
+        </div>
+      `).join('');
+    }
+
+    // Generic Delete Helper
+    window.deleteItem = (colName, docId, desc) => {
+      openConfirm('Confirm Delete', desc, async () => {
+        if (!firebaseUser) return;
+        try {
+          await deleteDoc(getDocRef(colName, docId));
+          showToast('Deleted successfully', 'success');
+        } catch (err) {
+          console.error(err);
+          showToast('Delete failed', 'error');
+        }
+      });
+    };
+
+    // Start app
+    initFirebase();
+  </script>
+</body>
+</html>
